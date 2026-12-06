@@ -1,0 +1,38 @@
+[
+  {
+    "nama": "Contoh Jasa A",
+    "harga": 200000,
+    "sumber": "contoh-sumber-a",
+    "tanggal_cek": "2026-12-01"
+  },
+  {
+    "nama": "Contoh Jasa B",
+    "harga": 250000,
+    "sumber": "contoh-sumber-b",
+    "tanggal_cek": "2026-12-02"
+  },
+  {
+    "nama": "Contoh Jasa C",
+    "harga": 300000,
+    "sumber": "contoh-sumber-c",
+    "tanggal_cek": "2026-12-03"
+  },
+  {
+    "nama": "Contoh Jasa D",
+    "harga": 350000,
+    "sumber": "contoh-sumber-d",
+    "tanggal_cek": "2026-12-04"
+  },
+  {
+    "nama": "Contoh Jasa E",
+    "harga": 400000,
+    "sumber": "contoh-sumber-e",
+    "tanggal_cek": "2026-12-05"
+  },
+  {
+    "nama": "Contoh Jasa F",
+    "harga": 3000000,
+    "sumber": "contoh-sumber-f",
+    "tanggal_cek": "2026-12-06"
+  }
+]
