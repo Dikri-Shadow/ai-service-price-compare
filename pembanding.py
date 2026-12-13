@@ -6,11 +6,32 @@ Format tiap catatan: nama, harga, sumber, tanggal_cek.
 """
 import csv
 import json
+import re
 import statistics
 import sys
 from pathlib import Path
 
 FIELD_WAJIB = ("nama", "harga", "sumber", "tanggal_cek")
+
+# Harga yang disalin manual sering berbentuk "Rp1.500.000" atau "1.500.000,50".
+_POLA_RIBUAN = re.compile(r"^\d{1,3}(\.\d{3})+(,\d+)?$")
+
+
+def _parse_harga(nilai):
+    """Ubah harga angka atau teks format Indonesia jadi float."""
+    if isinstance(nilai, bool):
+        raise ValueError("harga bukan angka")
+    if isinstance(nilai, (int, float)):
+        return float(nilai)
+    teks = str(nilai).strip()
+    if teks.lower().startswith("rp"):
+        teks = teks[2:].strip()
+    teks = teks.replace(" ", "")
+    if _POLA_RIBUAN.match(teks):
+        teks = teks.replace(".", "").replace(",", ".")
+    elif "," in teks and "." not in teks:
+        teks = teks.replace(",", ".")
+    return float(teks)
 
 
 def _bersihkan(baris, nomor):
@@ -19,7 +40,7 @@ def _bersihkan(baris, nomor):
         if field not in baris or str(baris[field]).strip() == "":
             raise ValueError(f"catatan {nomor}: field {field} kosong atau hilang")
     try:
-        harga = float(baris["harga"])
+        harga = _parse_harga(baris["harga"])
     except (TypeError, ValueError):
         raise ValueError(f"catatan {nomor}: harga bukan angka: {baris['harga']!r}")
     if harga <= 0:

@@ -18,4 +18,10 @@ class T(unittest.TestCase):
         self.assertEqual(len(hitung_ringkasan(data)["pencilan"]),1)
     def test_tanpa_pencilan(self): self.assertEqual(hitung_ringkasan(muat_json(JSON))["pencilan"],[])
     def test_format(self): self.assertIn("Median: Rp300.000",format_ringkasan(hitung_ringkasan(muat_json(JSON))))
+    def test_harga_format_indonesia(self):
+        csv_teks="nama,harga,sumber,tanggal_cek\nContoh A,Rp1.500.000,contoh,2026-12-01\nContoh B,\"2.000.000,50\",contoh,2026-12-01\nContoh C,750000,contoh,2026-12-01\n"
+        harga=[c["harga"] for c in muat_csv(csv_teks)]
+        self.assertEqual(harga,[1500000,2000000.5,750000])
+    def test_harga_bool_ditolak(self):
+        with self.assertRaises(ValueError): muat_json('[{"nama":"A","harga":true,"sumber":"s","tanggal_cek":"t"}]')
 if __name__=="__main__": unittest.main()

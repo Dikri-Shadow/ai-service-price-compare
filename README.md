@@ -12,7 +12,7 @@ python3 pembanding.py contoh_data.csv
 python3 -m unittest -v
 ```
 
-Format tiap catatan: `nama`, `harga`, `sumber`, `tanggal_cek`. Data di `contoh_data.json` dan `contoh_data.csv` fiktif berlabel contoh.
+Format tiap catatan: `nama`, `harga`, `sumber`, `tanggal_cek`. Harga boleh angka biasa (`1500000`) atau teks format Indonesia hasil salin manual (`Rp1.500.000`, `1.500.000,50`). Data di `contoh_data.json` dan `contoh_data.csv` fiktif berlabel contoh.
 
 ## Batas
 
